@@ -40,7 +40,7 @@ const MemberSchema = new Schema({
     },
 
     memberFullName: {
-        type: String
+        type: String,
     },
 
     memberImage: {
