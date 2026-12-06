@@ -26,7 +26,7 @@ const MemberSchema = new Schema({
         index: { unique: true, sparse: true },
         required: true
     },
-
+ 
     memberNick: {
         type: String,
         index: { unique: true, sparse: true },
