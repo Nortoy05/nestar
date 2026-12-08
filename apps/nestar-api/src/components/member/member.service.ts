@@ -17,30 +17,30 @@ export class MemberService {
             // TODO: Authentiction via TOKen
             return result;
         } catch (err) {
-            console.error('Error, Service.model: ', err);
-            throw new BadRequestException(err);
+            console.error('Error, Service.model: ', err.message);
+            throw new BadRequestException(Message.USED_MEMBER_NICK_OR_PHONE);
         }
     }
 
     public async login(input: LoginInput): Promise<Member> {
-        const { memberNick, memberPassword } = input;
-        const response: Member = await this.memberModel
-           .findOne({ memberNick, memberPassword })
-           .select('+memberPassword')
-           .exec();
+    const { memberNick, memberPassword } = input;
+    const response: Member = await this.memberModel
+        .findOne({ memberNick: memberNick })
+        .select('+memberPassword')
+        .exec();
 
-        if (!response || response.memberStatus === MemberStatus.DELETE) {
-            throw new InternalServerErrorException(Message.NO_NEMBER_NICK);
-        } else if (response.memberStatus === MemberStatus.BLOCK) {
-            throw new InternalServerErrorException(Message.BLOCKED_USER);
-        }
-
-        // TODO: Compare psswords
-        console.log('response:', response);
-        const isMatch = response.memberPassword === memberPassword;
-        if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
-            return response;
+    if (!response || response.memberStatus === MemberStatus.DELETE) {
+        throw new InternalServerErrorException(Message.NO_NEMBER_NICK);
+    } else if (response.memberStatus === MemberStatus.BLOCK) {
+        throw new InternalServerErrorException(Message.BLOCKED_USER);
     }
+
+    // TODO: Compare passwords
+    const isMatch = response.memberPassword === memberPassword;
+    if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
+
+    return response;
+}
 
     public async updateMember(): Promise<string> {
         return 'updateMember executed!';
