@@ -17,7 +17,8 @@ export class MemberService {
             // TODO: Authentiction via TOKen
             return result;
         } catch (err) {
-            console.error('Error, Service.model: ', err.message);
+            const errorMessage = err instanceof Error ? err.message : String(err);
+            console.error('Error, Service.model: ', errorMessage);
             throw new BadRequestException(Message.USED_MEMBER_NICK_OR_PHONE);
         }
     }
