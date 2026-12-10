@@ -46,7 +46,7 @@ export class MemberResolver {
     @Roles(MemberType.USER, MemberType.AGENT)
     @UseGuards(RolesGuard)
     @Query(() => String)
-    public async checkAuthRoles(@AuthMember() authMember: string): Promise<string> {
+    public async checkAuthRoles(@AuthMember() authMember: Member): Promise<string> {
         console.log('Query: checkAuthRoles');
         return `Hi ${authMember.memberNick}, your are ${authMember.memberType} (memberId: ${authMember._id})`;
     }
