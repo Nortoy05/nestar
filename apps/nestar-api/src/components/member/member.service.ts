@@ -14,11 +14,10 @@ export class MemberService {
     ) {}
 
     public async signup(input: MemberInput): Promise<Member> {
-        // TODO: Hash password
         input.memberPassword = await this.authService.hashPassword(input.memberPassword);
         try {
             const result = await this.memberModel.create(input);
-            // TODO: Authentiction via TOKen
+            result.accessToken = await this.authService.createToken(result);
             return result;
         } catch (err) {
             const errorMessage = err instanceof Error ? err.message : String(err);
@@ -42,6 +41,7 @@ export class MemberService {
 
     const isMatch = await this.authService.comparePassword(input.memberPassword, response.memberPassword);
     if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
+    response.accessToken = await this.authService.createToken(response);
 
     return response;
 }
