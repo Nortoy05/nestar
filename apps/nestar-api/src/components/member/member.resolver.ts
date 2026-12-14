@@ -92,7 +92,7 @@ export class MemberResolver {
         return await this.memberService.updateMemberByAdmin(input);
     }
 
-    @UseGuards(AuthGuard)
+@UseGuards(AuthGuard)
 @Mutation((returns) => String)
 public async imageUploader(
 	@Args({ name: 'file', type: () => GraphQLUpload })
