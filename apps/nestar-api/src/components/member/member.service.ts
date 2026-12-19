@@ -51,8 +51,7 @@ export class MemberService {
 
     return response;
 }
-
-    public async updateMember(memberId: ObjectId, input: MemberUpdate): Promise<Member> {
+public async updateMember(memberId: ObjectId, input: MemberUpdate): Promise<Member> {
         const result: Member = await this.memberModel
           .findOneAndUpdate(
             {
@@ -68,6 +67,7 @@ export class MemberService {
         result.accessToken = await this.authService.createToken(result);
         return result;
     }
+    
 
     public async getMember(memberId: ObjectId, targetId: ObjectId): Promise<Member> {
         const search: T = {
