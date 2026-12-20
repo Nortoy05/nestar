@@ -12,7 +12,7 @@ import { BoardArticleModule } from '../board-article/board-article.module';
   imports: [
     MongooseModule.forFeature([
       {
-        name: 'Property',
+        name: 'Comment',
         schema: CommentSchema
       },
     ]),
