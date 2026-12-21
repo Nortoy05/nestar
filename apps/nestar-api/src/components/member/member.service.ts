@@ -132,7 +132,6 @@ public async updateMember(memberId: ObjectId, input: MemberUpdate): Promise<Memb
             likeGroup: LikeGroup.MEMBER,
         };
 
-        // LIKE TOGGLE via Like module
         const modifier: number = await this.likeService.toggleLike(input) ;
         const result = await this.memberStatsEditor({ _id: likeRefId, targetKey: 'memberLikes', modifier: modifier });
 
