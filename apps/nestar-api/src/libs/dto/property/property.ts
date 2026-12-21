@@ -1,5 +1,6 @@
 import { Field, Int, ObjectType } from "@nestjs/graphql";
 import { Member, TotalCounter } from "../member/member";
+import { MeLiked } from "../like/like";
 import { ObjectId } from "mongoose";
 import { PropertyLocation, PropertyStatus, PropertyType } from "../../enums/property.enum";
 
@@ -79,6 +80,9 @@ import { PropertyLocation, PropertyStatus, PropertyType } from "../../enums/prop
     updatedAt: Date;
 
     /** from aggregation **/
+
+    @Field(() => [MeLiked], { nullable: true })
+    meLiked?: MeLiked[];
  
     @Field(() => Member, { nullable: true })
     memberData?: Member;

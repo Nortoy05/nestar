@@ -13,7 +13,7 @@ import { MemberService } from '../member/member.service';
 import { ViewService } from '../view/view.service';
 import { PropertyLocation, PropertyStatus } from '../../libs/enums/property.enum';
 import { StatisticModifier, T } from '../../libs/types/common';
-import { lookupMember, shapeIntoMongoObjectId } from '../../libs/config';
+import { lookupAuthMemberLiked, lookupMember, shapeIntoMongoObjectId } from '../../libs/config';
 import { ViewGroup } from '../../libs/enums/view.enum';
 import { PropertyUpdate } from '../../libs/dto/property/property.update';
 import moment = require('moment');
@@ -61,7 +61,8 @@ export class PropertyService {
                 targetProperty.propertyViews++;
             }
 
-            // meLiked
+            const likeInput: LikeInput = { memberId: memberId, likeRefId: propertyId, likeGroup: LikeGroup.PROPERTY };
+            targetProperty.meLiked = await this.likeService.checkLikeExistence(likeInput);
         }
 
         targetProperty.memberData = await this.memberService.getMember(null, targetProperty.memberId);
@@ -114,6 +115,7 @@ export class PropertyService {
                             { $skip: (input.page - 1) * input.limit },
                             { $limit: input.limit },
                             // meLiked
+                            lookupAuthMemberLiked(memberId),
                             lookupMember,
                             { $unwind: '$memberData' },
                         ],

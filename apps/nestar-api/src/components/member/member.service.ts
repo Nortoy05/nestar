@@ -79,7 +79,7 @@ public async updateMember(memberId: ObjectId, input: MemberUpdate): Promise<Memb
                 $in: [MemberStatus.ACTIVE, MemberStatus.BLOCK]
             },
         };
-        const targetMember = await this.memberModel.findOne(search).exec();
+        const targetMember: Member = await this.memberModel.findOne(search).lean().exec();
         if (!targetMember) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
         if (memberId) {
@@ -90,7 +90,9 @@ public async updateMember(memberId: ObjectId, input: MemberUpdate): Promise<Memb
                 targetMember.memberViews++;
             }
 
-            // meLiked
+            const likeInput: LikeInput = { memberId: memberId, likeRefId: targetId, likeGroup: LikeGroup.MEMBER };
+            targetMember.meLiked = await this.likeService.checkLikeExistence(likeInput);
+
             // meFollowed
         }
 
