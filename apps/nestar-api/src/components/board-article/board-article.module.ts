@@ -21,7 +21,7 @@ import { LikeModule } from '../like/like.module';
     ViewModule,
     LikeModule,
   ],
-  providers: [BoardArticleResolver, BoardArticleService],
+  providers: [BoardArticleService, BoardArticleResolver],
   exports: [BoardArticleService],
 })
 export class BoardArticleModule {}

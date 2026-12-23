@@ -13,7 +13,7 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { MemberType } from '../../libs/enums/member.enum';
 import { RolesGuard } from '../auth/guards/roles.guard';
 
-@Resolver()
+
 export class BoardArticleResolver {
     constructor(private readonly boardArticleService: BoardArticleService) {}
 

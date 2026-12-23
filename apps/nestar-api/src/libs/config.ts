@@ -34,7 +34,7 @@ export const lookupMember = {
 		from: 'members',
 		localField: 'memberId',
 		foreignField: '_id',
-		as: 'memberData',
+		 as: 'memberData',
 	},
 };
 export const lookupAuthMemberLiked = (memberId: T, targetRefId: string = '$_id') => {
